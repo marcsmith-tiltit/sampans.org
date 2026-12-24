@@ -674,3 +674,17 @@ html[dir="rtl"] .poster-section, html[dir="rtl"] footer { text-align: center; }
 .report p,.report ul {max-width:76ch;line-height:1.6}
 .news-list .report {padding:clamp(16px,4vw,36px);overflow-wrap:anywhere}
 .patience-grid-wrapper {overflow-x:auto; padding-bottom:12px}
+
+.news-list {gap:10px}
+.news-list details.news-card {padding:0;min-width:0;box-shadow:3px 3px 0 rgba(110,47,26,.1)}
+.news-card summary {display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;padding:16px clamp(14px,3vw,26px)}
+.news-card summary::-webkit-details-marker {display:none}
+.news-list .news-card summary h3 {margin:0;flex:1;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.35;overflow-wrap:anywhere}
+.news-card summary::after {content:"";width:10px;height:10px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 5px 5px;flex:none}
+.news-card[open] summary::after {transform:rotate(225deg);margin:5px 5px 0}
+.news-card summary:hover,.news-card[open] summary {background:#f6eddb}
+.news-card summary:focus-visible {outline:3px solid #783e26;outline-offset:2px}
+.news-body {padding:18px clamp(14px,3vw,26px);border-top:1px solid var(--line)}
+.news-body > :first-child {margin-top:0}
+.news-body > :last-child {margin-bottom:0}
+@media print {details.news-card::details-content {display:block;content-visibility:visible}}
