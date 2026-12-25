@@ -688,3 +688,10 @@ html[dir="rtl"] .poster-section, html[dir="rtl"] footer { text-align: center; }
 .news-body > :first-child {margin-top:0}
 .news-body > :last-child {margin-bottom:0}
 @media print {details.news-card::details-content {display:block;content-visibility:visible}}
+
+.news-list details {container-type:inline-size}
+.news-list .news-card summary h3 {font-size:clamp(.875rem,5.25cqi,1.3rem); overflow-wrap:normal}
+@media(max-width:480px){
+.news-list .news-card summary {gap:6px;padding:14px 9px}
+.news-list .news-card summary::after {width:7px;height:7px;margin-inline:3px}
+}
