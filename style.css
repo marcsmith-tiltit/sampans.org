@@ -681,13 +681,13 @@ html[dir="rtl"] .poster-section, html[dir="rtl"] footer { text-align: center; }
 .news-card summary::-webkit-details-marker {display:none}
 .news-list .news-card summary h3 {margin:0;flex:1;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.35;overflow-wrap:anywhere}
 .news-card summary::after {content:"";width:10px;height:10px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 5px 5px;flex:none}
-.news-card[open] summary::after {transform:rotate(225deg);margin:5px 5px 0}
-.news-card summary:hover,.news-card[open] summary {background:#f6eddb}
+details[open] > summary::after {transform:rotate(225deg);margin:5px 5px 0}
+.news-card summary:hover,details[open] > summary {background:#f6eddb}
 .news-card summary:focus-visible {outline:3px solid #783e26;outline-offset:2px}
 .news-body {padding:18px clamp(14px,3vw,26px);border-top:1px solid var(--line)}
 .news-body > :first-child {margin-top:0}
 .news-body > :last-child {margin-bottom:0}
-@media print {details.news-card::details-content {display:block;content-visibility:visible}}
+@media print {.news-list details::details-content {display:block;content-visibility:visible}}
 
 .news-list details {container-type:inline-size}
 .news-list .news-card summary h3 {font-size:clamp(.875rem,5.25cqi,1.3rem); overflow-wrap:normal}
@@ -695,3 +695,9 @@ html[dir="rtl"] .poster-section, html[dir="rtl"] footer { text-align: center; }
 .news-list .news-card summary {gap:6px;padding:14px 9px}
 .news-list .news-card summary::after {width:7px;height:7px;margin-inline:3px}
 }
+
+.news-body .portraits {border-bottom:1px solid var(--line)}
+.news-body .portraits:first-of-type {border-top:1px solid var(--line)}
+.news-list .news-body .portraits > summary {padding:11px 12px}
+.portraits summary h4 {margin:0;flex:1;font-size:1.05rem;line-height:1.35;overflow-wrap:anywhere}
+.portraits ul {margin:12px 0 16px;padding-inline-start:1.7em}
